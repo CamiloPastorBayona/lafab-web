@@ -88,8 +88,9 @@ export default async function ProyectosPage() {
               Así se ven en casa
             </h2>
             <p className="mt-3 text-ink/70">
-              Ninguna de estas fotos es un montaje: son muebles nuestros, ya
-              instalados, en las casas de quienes nos los encargaron.
+              Ninguna de estas fotos es un montaje: son muebles nuestros,
+              terminados, fotografiados en el taller o ya instalados en casa de
+              quien los encargó.
             </p>
           </div>
         </Reveal>
