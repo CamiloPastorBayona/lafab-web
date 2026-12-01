@@ -30,15 +30,25 @@ export type Entrega = {
 };
 
 export const ENTREGAS: Entrega[] = [
-  // Diciembre de 2026. Van de primeras a propósito: son lo último que salió
-  // del taller y es lo que queremos que vea quien entra hoy.
+  // Diciembre de 2026. Van de primeras a propósito: es lo último que
+  // salió del taller y es lo que queremos que vea quien entra hoy. El
+  // orden alterna categorías para que la vista "Todas" no muestre
+  // cuatro muebles iguales seguidos.
   {
-    src: `${U}/2026/12/mueble-de-tv-a-la-medida-con-luz-led-en-apartamento-lafab-medellin.webp`,
-    srcSet: `${U}/2026/12/mueble-de-tv-a-la-medida-con-luz-led-en-apartamento-lafab-medellin-225x300.webp 225w, ${U}/2026/12/mueble-de-tv-a-la-medida-con-luz-led-en-apartamento-lafab-medellin-700x933.webp 700w, ${U}/2026/12/mueble-de-tv-a-la-medida-con-luz-led-en-apartamento-lafab-medellin-768x1024.webp 768w, ${U}/2026/12/mueble-de-tv-a-la-medida-con-luz-led-en-apartamento-lafab-medellin.webp 960w`,
+    src: `${U}/2026/12/mueble-de-tv-y-vitrina-iluminada-en-microcemento-lafab-medellin.webp`,
+    srcSet: `${U}/2026/12/mueble-de-tv-y-vitrina-iluminada-en-microcemento-lafab-medellin-225x300.webp 225w, ${U}/2026/12/mueble-de-tv-y-vitrina-iluminada-en-microcemento-lafab-medellin-700x933.webp 700w, ${U}/2026/12/mueble-de-tv-y-vitrina-iluminada-en-microcemento-lafab-medellin-768x1024.webp 768w, ${U}/2026/12/mueble-de-tv-y-vitrina-iluminada-en-microcemento-lafab-medellin.webp 960w`,
     w: 960,
     h: 1280,
-    alt: "Mueble de TV a la medida con listones de madera, luz LED y closet integrado",
+    alt: "Mueble de TV en microcemento con vitrina iluminada en madera y perfil negro",
     cat: "carpinteria",
+  },
+  {
+    src: `${U}/2026/12/cama-tapizada-con-espaldar-capitoneado-y-mesas-de-noche-flotantes-lafab-medellin.webp`,
+    srcSet: `${U}/2026/12/cama-tapizada-con-espaldar-capitoneado-y-mesas-de-noche-flotantes-lafab-medellin-225x300.webp 225w, ${U}/2026/12/cama-tapizada-con-espaldar-capitoneado-y-mesas-de-noche-flotantes-lafab-medellin-700x933.webp 700w, ${U}/2026/12/cama-tapizada-con-espaldar-capitoneado-y-mesas-de-noche-flotantes-lafab-medellin-768x1024.webp 768w, ${U}/2026/12/cama-tapizada-con-espaldar-capitoneado-y-mesas-de-noche-flotantes-lafab-medellin-1000x1333.webp 1000w, ${U}/2026/12/cama-tapizada-con-espaldar-capitoneado-y-mesas-de-noche-flotantes-lafab-medellin.webp 1050w`,
+    w: 1050,
+    h: 1400,
+    alt: "Cama tapizada con espaldar capitoneado y mesas de noche flotantes en madera",
+    cat: "alcobas",
   },
   {
     src: `${U}/2026/12/poltrona-en-cuero-cafe-con-base-metalica-negra-lafab-medellin.webp`,
@@ -47,6 +57,14 @@ export const ENTREGAS: Entrega[] = [
     h: 1400,
     alt: "Poltrona en Cuero café con botones capitoneados y base metálica negra",
     cat: "poltronas",
+  },
+  {
+    src: `${U}/2026/12/vestier-en-madera-con-puertas-de-vidrio-y-luz-led-lafab-medellin.webp`,
+    srcSet: `${U}/2026/12/vestier-en-madera-con-puertas-de-vidrio-y-luz-led-lafab-medellin-225x300.webp 225w, ${U}/2026/12/vestier-en-madera-con-puertas-de-vidrio-y-luz-led-lafab-medellin-700x933.webp 700w, ${U}/2026/12/vestier-en-madera-con-puertas-de-vidrio-y-luz-led-lafab-medellin-768x1024.webp 768w, ${U}/2026/12/vestier-en-madera-con-puertas-de-vidrio-y-luz-led-lafab-medellin.webp 960w`,
+    w: 960,
+    h: 1280,
+    alt: "Vestier en madera con puertas de vidrio, perfil negro y luz LED",
+    cat: "carpinteria",
   },
   {
     src: `${U}/2026/10/sofa-beige-frente-a-ventanal-con-vista-a-las-montanas-lafab-medellin.webp`,
@@ -65,6 +83,14 @@ export const ENTREGAS: Entrega[] = [
     cat: "comedores",
   },
   {
+    src: `${U}/2026/12/espejo-circular-retroiluminado-y-consola-flotante-lafab-medellin.webp`,
+    srcSet: `${U}/2026/12/espejo-circular-retroiluminado-y-consola-flotante-lafab-medellin-225x300.webp 225w, ${U}/2026/12/espejo-circular-retroiluminado-y-consola-flotante-lafab-medellin-700x933.webp 700w, ${U}/2026/12/espejo-circular-retroiluminado-y-consola-flotante-lafab-medellin-768x1024.webp 768w, ${U}/2026/12/espejo-circular-retroiluminado-y-consola-flotante-lafab-medellin.webp 960w`,
+    w: 960,
+    h: 1280,
+    alt: "Espejo circular retroiluminado sobre una consola flotante en el recibidor",
+    cat: "carpinteria",
+  },
+  {
     src: `${U}/2026/10/alcoba-con-cabecero-en-listones-de-madera-lafab-medellin.webp`,
     srcSet: `${U}/2026/10/alcoba-con-cabecero-en-listones-de-madera-lafab-medellin-300x225.webp 300w, ${U}/2026/10/alcoba-con-cabecero-en-listones-de-madera-lafab-medellin-700x525.webp 700w, ${U}/2026/10/alcoba-con-cabecero-en-listones-de-madera-lafab-medellin-768x576.webp 768w, ${U}/2026/10/alcoba-con-cabecero-en-listones-de-madera-lafab-medellin-1000x750.webp 1000w, ${U}/2026/10/alcoba-con-cabecero-en-listones-de-madera-lafab-medellin-1024x768.webp 1024w, ${U}/2026/10/alcoba-con-cabecero-en-listones-de-madera-lafab-medellin.webp 1400w`,
     w: 1400,
@@ -81,11 +107,11 @@ export const ENTREGAS: Entrega[] = [
     cat: "poltronas",
   },
   {
-    src: `${U}/2026/10/escritorio-empotrado-en-madera-lafab-medellin.webp`,
-    srcSet: `${U}/2026/10/escritorio-empotrado-en-madera-lafab-medellin-225x300.webp 225w, ${U}/2026/10/escritorio-empotrado-en-madera-lafab-medellin-700x933.webp 700w, ${U}/2026/10/escritorio-empotrado-en-madera-lafab-medellin-768x1024.webp 768w, ${U}/2026/10/escritorio-empotrado-en-madera-lafab-medellin.webp 960w`,
+    src: `${U}/2026/12/mueble-de-tv-a-la-medida-con-luz-led-en-apartamento-lafab-medellin.webp`,
+    srcSet: `${U}/2026/12/mueble-de-tv-a-la-medida-con-luz-led-en-apartamento-lafab-medellin-225x300.webp 225w, ${U}/2026/12/mueble-de-tv-a-la-medida-con-luz-led-en-apartamento-lafab-medellin-700x933.webp 700w, ${U}/2026/12/mueble-de-tv-a-la-medida-con-luz-led-en-apartamento-lafab-medellin-768x1024.webp 768w, ${U}/2026/12/mueble-de-tv-a-la-medida-con-luz-led-en-apartamento-lafab-medellin.webp 960w`,
     w: 960,
     h: 1280,
-    alt: "Escritorio empotrado en madera con biblioteca",
+    alt: "Mueble de TV a la medida con listones de madera, luz LED y closet integrado",
     cat: "carpinteria",
   },
   {
@@ -105,6 +131,14 @@ export const ENTREGAS: Entrega[] = [
     cat: "comedores",
   },
   {
+    src: `${U}/2026/12/mueble-de-tv-flotante-de-alcoba-con-espejo-de-cuerpo-entero-lafab-medellin.webp`,
+    srcSet: `${U}/2026/12/mueble-de-tv-flotante-de-alcoba-con-espejo-de-cuerpo-entero-lafab-medellin-225x300.webp 225w, ${U}/2026/12/mueble-de-tv-flotante-de-alcoba-con-espejo-de-cuerpo-entero-lafab-medellin-700x933.webp 700w, ${U}/2026/12/mueble-de-tv-flotante-de-alcoba-con-espejo-de-cuerpo-entero-lafab-medellin-768x1024.webp 768w, ${U}/2026/12/mueble-de-tv-flotante-de-alcoba-con-espejo-de-cuerpo-entero-lafab-medellin.webp 960w`,
+    w: 960,
+    h: 1280,
+    alt: "Mueble de TV flotante de alcoba con espejo de cuerpo entero",
+    cat: "carpinteria",
+  },
+  {
     src: `${U}/2026/10/alcoba-con-cabecero-iluminado-y-vista-al-jardin-lafab-medellin.webp`,
     srcSet: `${U}/2026/10/alcoba-con-cabecero-iluminado-y-vista-al-jardin-lafab-medellin-300x225.webp 300w, ${U}/2026/10/alcoba-con-cabecero-iluminado-y-vista-al-jardin-lafab-medellin-700x525.webp 700w, ${U}/2026/10/alcoba-con-cabecero-iluminado-y-vista-al-jardin-lafab-medellin-768x576.webp 768w, ${U}/2026/10/alcoba-con-cabecero-iluminado-y-vista-al-jardin-lafab-medellin-1000x750.webp 1000w, ${U}/2026/10/alcoba-con-cabecero-iluminado-y-vista-al-jardin-lafab-medellin-1024x768.webp 1024w, ${U}/2026/10/alcoba-con-cabecero-iluminado-y-vista-al-jardin-lafab-medellin.webp 1280w`,
     w: 1280,
@@ -121,11 +155,11 @@ export const ENTREGAS: Entrega[] = [
     cat: "poltronas",
   },
   {
-    src: `${U}/2026/10/mueble-de-tv-a-la-medida-en-sala-amplia-lafab-medellin.webp`,
-    srcSet: `${U}/2026/10/mueble-de-tv-a-la-medida-en-sala-amplia-lafab-medellin-300x225.webp 300w, ${U}/2026/10/mueble-de-tv-a-la-medida-en-sala-amplia-lafab-medellin-700x525.webp 700w, ${U}/2026/10/mueble-de-tv-a-la-medida-en-sala-amplia-lafab-medellin-768x576.webp 768w, ${U}/2026/10/mueble-de-tv-a-la-medida-en-sala-amplia-lafab-medellin-1000x750.webp 1000w, ${U}/2026/10/mueble-de-tv-a-la-medida-en-sala-amplia-lafab-medellin-1024x768.webp 1024w, ${U}/2026/10/mueble-de-tv-a-la-medida-en-sala-amplia-lafab-medellin.webp 1280w`,
-    w: 1280,
-    h: 960,
-    alt: "Mueble de TV a la medida en una sala amplia",
+    src: `${U}/2026/10/escritorio-empotrado-en-madera-lafab-medellin.webp`,
+    srcSet: `${U}/2026/10/escritorio-empotrado-en-madera-lafab-medellin-225x300.webp 225w, ${U}/2026/10/escritorio-empotrado-en-madera-lafab-medellin-700x933.webp 700w, ${U}/2026/10/escritorio-empotrado-en-madera-lafab-medellin-768x1024.webp 768w, ${U}/2026/10/escritorio-empotrado-en-madera-lafab-medellin.webp 960w`,
+    w: 960,
+    h: 1280,
+    alt: "Escritorio empotrado en madera con biblioteca",
     cat: "carpinteria",
   },
   {
@@ -145,11 +179,11 @@ export const ENTREGAS: Entrega[] = [
     cat: "comedores",
   },
   {
-    src: `${U}/2026/10/mueble-de-tv-con-nichos-iluminados-lafab-medellin.webp`,
-    srcSet: `${U}/2026/10/mueble-de-tv-con-nichos-iluminados-lafab-medellin-225x300.webp 225w, ${U}/2026/10/mueble-de-tv-con-nichos-iluminados-lafab-medellin-700x933.webp 700w, ${U}/2026/10/mueble-de-tv-con-nichos-iluminados-lafab-medellin-768x1024.webp 768w, ${U}/2026/10/mueble-de-tv-con-nichos-iluminados-lafab-medellin.webp 960w`,
+    src: `${U}/2026/12/repisa-flotante-en-madera-y-closet-de-alcoba-lafab-medellin.webp`,
+    srcSet: `${U}/2026/12/repisa-flotante-en-madera-y-closet-de-alcoba-lafab-medellin-225x300.webp 225w, ${U}/2026/12/repisa-flotante-en-madera-y-closet-de-alcoba-lafab-medellin-700x933.webp 700w, ${U}/2026/12/repisa-flotante-en-madera-y-closet-de-alcoba-lafab-medellin-768x1024.webp 768w, ${U}/2026/12/repisa-flotante-en-madera-y-closet-de-alcoba-lafab-medellin.webp 960w`,
     w: 960,
     h: 1280,
-    alt: "Mueble de TV con nichos iluminados",
+    alt: "Repisa flotante en madera bajo el TV, junto al closet de la alcoba",
     cat: "carpinteria",
   },
   {
@@ -169,11 +203,11 @@ export const ENTREGAS: Entrega[] = [
     cat: "comedores",
   },
   {
-    src: `${U}/2026/10/mueble-de-tv-en-listones-con-luz-calida-lafab-medellin.webp`,
-    srcSet: `${U}/2026/10/mueble-de-tv-en-listones-con-luz-calida-lafab-medellin-300x225.webp 300w, ${U}/2026/10/mueble-de-tv-en-listones-con-luz-calida-lafab-medellin-700x525.webp 700w, ${U}/2026/10/mueble-de-tv-en-listones-con-luz-calida-lafab-medellin-768x576.webp 768w, ${U}/2026/10/mueble-de-tv-en-listones-con-luz-calida-lafab-medellin-1000x750.webp 1000w, ${U}/2026/10/mueble-de-tv-en-listones-con-luz-calida-lafab-medellin-1024x768.webp 1024w, ${U}/2026/10/mueble-de-tv-en-listones-con-luz-calida-lafab-medellin.webp 1280w`,
+    src: `${U}/2026/10/mueble-de-tv-a-la-medida-en-sala-amplia-lafab-medellin.webp`,
+    srcSet: `${U}/2026/10/mueble-de-tv-a-la-medida-en-sala-amplia-lafab-medellin-300x225.webp 300w, ${U}/2026/10/mueble-de-tv-a-la-medida-en-sala-amplia-lafab-medellin-700x525.webp 700w, ${U}/2026/10/mueble-de-tv-a-la-medida-en-sala-amplia-lafab-medellin-768x576.webp 768w, ${U}/2026/10/mueble-de-tv-a-la-medida-en-sala-amplia-lafab-medellin-1000x750.webp 1000w, ${U}/2026/10/mueble-de-tv-a-la-medida-en-sala-amplia-lafab-medellin-1024x768.webp 1024w, ${U}/2026/10/mueble-de-tv-a-la-medida-en-sala-amplia-lafab-medellin.webp 1280w`,
     w: 1280,
     h: 960,
-    alt: "Mueble de TV en listones de madera con luz cálida",
+    alt: "Mueble de TV a la medida en una sala amplia",
     cat: "carpinteria",
   },
   {
@@ -185,12 +219,28 @@ export const ENTREGAS: Entrega[] = [
     cat: "salas",
   },
   {
+    src: `${U}/2026/10/mueble-de-tv-con-nichos-iluminados-lafab-medellin.webp`,
+    srcSet: `${U}/2026/10/mueble-de-tv-con-nichos-iluminados-lafab-medellin-225x300.webp 225w, ${U}/2026/10/mueble-de-tv-con-nichos-iluminados-lafab-medellin-700x933.webp 700w, ${U}/2026/10/mueble-de-tv-con-nichos-iluminados-lafab-medellin-768x1024.webp 768w, ${U}/2026/10/mueble-de-tv-con-nichos-iluminados-lafab-medellin.webp 960w`,
+    w: 960,
+    h: 1280,
+    alt: "Mueble de TV con nichos iluminados",
+    cat: "carpinteria",
+  },
+  {
     src: `${U}/2026/10/sofa-curvo-crema-con-mesas-auxiliares-de-madera-lafab-medellin.webp`,
     srcSet: `${U}/2026/10/sofa-curvo-crema-con-mesas-auxiliares-de-madera-lafab-medellin-300x169.webp 300w, ${U}/2026/10/sofa-curvo-crema-con-mesas-auxiliares-de-madera-lafab-medellin-700x394.webp 700w, ${U}/2026/10/sofa-curvo-crema-con-mesas-auxiliares-de-madera-lafab-medellin-768x432.webp 768w, ${U}/2026/10/sofa-curvo-crema-con-mesas-auxiliares-de-madera-lafab-medellin-1000x563.webp 1000w, ${U}/2026/10/sofa-curvo-crema-con-mesas-auxiliares-de-madera-lafab-medellin-1024x576.webp 1024w, ${U}/2026/10/sofa-curvo-crema-con-mesas-auxiliares-de-madera-lafab-medellin.webp 1400w`,
     w: 1400,
     h: 788,
     alt: "Sofá curvo crema con dos mesas auxiliares redondas de madera",
     cat: "salas",
+  },
+  {
+    src: `${U}/2026/10/mueble-de-tv-en-listones-con-luz-calida-lafab-medellin.webp`,
+    srcSet: `${U}/2026/10/mueble-de-tv-en-listones-con-luz-calida-lafab-medellin-300x225.webp 300w, ${U}/2026/10/mueble-de-tv-en-listones-con-luz-calida-lafab-medellin-700x525.webp 700w, ${U}/2026/10/mueble-de-tv-en-listones-con-luz-calida-lafab-medellin-768x576.webp 768w, ${U}/2026/10/mueble-de-tv-en-listones-con-luz-calida-lafab-medellin-1000x750.webp 1000w, ${U}/2026/10/mueble-de-tv-en-listones-con-luz-calida-lafab-medellin-1024x768.webp 1024w, ${U}/2026/10/mueble-de-tv-en-listones-con-luz-calida-lafab-medellin.webp 1280w`,
+    w: 1280,
+    h: 960,
+    alt: "Mueble de TV en listones de madera con luz cálida",
+    cat: "carpinteria",
   },
   {
     src: `${U}/2026/10/sofa-en-l-beige-bajo-techo-de-vigas-de-madera-lafab-medellin.webp`,
