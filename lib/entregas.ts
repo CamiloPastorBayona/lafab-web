@@ -30,6 +30,24 @@ export type Entrega = {
 };
 
 export const ENTREGAS: Entrega[] = [
+  // Diciembre de 2026. Van de primeras a propósito: son lo último que salió
+  // del taller y es lo que queremos que vea quien entra hoy.
+  {
+    src: `${U}/2026/12/mueble-de-tv-a-la-medida-con-luz-led-en-apartamento-lafab-medellin.webp`,
+    srcSet: `${U}/2026/12/mueble-de-tv-a-la-medida-con-luz-led-en-apartamento-lafab-medellin-225x300.webp 225w, ${U}/2026/12/mueble-de-tv-a-la-medida-con-luz-led-en-apartamento-lafab-medellin-700x933.webp 700w, ${U}/2026/12/mueble-de-tv-a-la-medida-con-luz-led-en-apartamento-lafab-medellin-768x1024.webp 768w, ${U}/2026/12/mueble-de-tv-a-la-medida-con-luz-led-en-apartamento-lafab-medellin.webp 960w`,
+    w: 960,
+    h: 1280,
+    alt: "Mueble de TV a la medida con listones de madera, luz LED y closet integrado",
+    cat: "carpinteria",
+  },
+  {
+    src: `${U}/2026/12/poltrona-en-cuero-cafe-con-base-metalica-negra-lafab-medellin.webp`,
+    srcSet: `${U}/2026/12/poltrona-en-cuero-cafe-con-base-metalica-negra-lafab-medellin-225x300.webp 225w, ${U}/2026/12/poltrona-en-cuero-cafe-con-base-metalica-negra-lafab-medellin-700x933.webp 700w, ${U}/2026/12/poltrona-en-cuero-cafe-con-base-metalica-negra-lafab-medellin-768x1024.webp 768w, ${U}/2026/12/poltrona-en-cuero-cafe-con-base-metalica-negra-lafab-medellin-1000x1333.webp 1000w, ${U}/2026/12/poltrona-en-cuero-cafe-con-base-metalica-negra-lafab-medellin.webp 1050w`,
+    w: 1050,
+    h: 1400,
+    alt: "Poltrona en Cuero café con botones capitoneados y base metálica negra",
+    cat: "poltronas",
+  },
   {
     src: `${U}/2026/10/sofa-beige-frente-a-ventanal-con-vista-a-las-montanas-lafab-medellin.webp`,
     srcSet: `${U}/2026/10/sofa-beige-frente-a-ventanal-con-vista-a-las-montanas-lafab-medellin-169x300.webp 169w, ${U}/2026/10/sofa-beige-frente-a-ventanal-con-vista-a-las-montanas-lafab-medellin-576x1024.webp 576w, ${U}/2026/10/sofa-beige-frente-a-ventanal-con-vista-a-las-montanas-lafab-medellin-700x1245.webp 700w, ${U}/2026/10/sofa-beige-frente-a-ventanal-con-vista-a-las-montanas-lafab-medellin-768x1366.webp 768w, ${U}/2026/10/sofa-beige-frente-a-ventanal-con-vista-a-las-montanas-lafab-medellin.webp 787w`,
