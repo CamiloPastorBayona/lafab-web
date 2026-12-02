@@ -18,19 +18,19 @@ export const TEMPORADA = {
 
   // Desfase de Colombia escrito a mano, igual que en la campaña: sin él la
   // fecha se interpreta en UTC y el aviso se apagaría a las 7 de la tarde.
-  hasta: "2027-01-09T23:59:59-05:00",
+  hasta: "2027-01-16T23:59:59-05:00",
 
   etiqueta: "Entregas",
 
   // Franja superior. Corta, porque compite con el header.
-  franja: "Alta demanda: lo que encargues hoy se entrega a partir de la segunda semana de enero",
+  franja: "Alta demanda: lo que encargues hoy se entrega a partir de la tercera semana de enero",
 
   // Ficha de producto, debajo del precio.
-  ficha: "Por la demanda de fin de año, este mueble se entrega a partir de la segunda semana de enero.",
+  ficha: "Por la demanda de fin de año, este mueble se entrega a partir de la tercera semana de enero.",
 
   // Checkout, justo antes de pagar. Es el último momento para enterarse.
   checkout:
-    "Tu pedido entra a la agenda del taller y se entrega a partir de la segunda semana de enero. Te confirmamos la fecha exacta cuando empiece la fabricación.",
+    "Tu pedido entra a la agenda del taller y se entrega a partir de la tercera semana de enero. Te confirmamos la fecha exacta cuando empiece la fabricación.",
 } as const;
 
 export const TEMPORADA_FIN_MS = Date.parse(TEMPORADA.hasta);
