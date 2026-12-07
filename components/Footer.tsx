@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Ico from "@/components/LandingIcons";
+import SaludoNavidad from "@/components/SaludoNavidad";
 import { CIUDADES } from "@/lib/ciudades";
 import { UPLOADS } from "@/lib/cms";
 
@@ -154,6 +155,9 @@ export default function Footer() {
           ))}
         </div>
       </div>
+
+      {/* Navidad: se apaga sola el 31 de diciembre. */}
+      <SaludoNavidad />
 
       {/* Barra legal */}
       <div className="border-t border-white/10">

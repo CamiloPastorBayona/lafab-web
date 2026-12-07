@@ -417,6 +417,54 @@ h6 {
   animation: lf-fade-up 0.65s ease 2.75s forwards;
 }
 
+/* Navidad: el respiro de las bombillas de la guirnalda del header.
+   No es un intermitente. Cada bombilla trae su duración y su retraso desde el
+   componente, así que nunca caen todas en el mismo compás. */
+@keyframes lf-luz {
+  0%,
+  100% {
+    opacity: 0.42;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.lf-luz {
+  animation-name: lf-luz;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+/* Navidad: los destellos que bajan sobre la portada.
+   Caen 120vh para entrar y salir fuera de cuadro, y se mecen de lado con un
+   translateX pequeño para que no parezcan caer por un riel. */
+@keyframes lf-destello {
+  0% {
+    transform: translate3d(0, -10vh, 0);
+    opacity: 0;
+  }
+  12% {
+    opacity: var(--lf-destello-op, 0.5);
+  }
+  88% {
+    opacity: var(--lf-destello-op, 0.5);
+  }
+  100% {
+    transform: translate3d(14px, 110vh, 0);
+    opacity: 0;
+  }
+}
+
+.lf-destello {
+  animation-name: lf-destello;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .lf-loader--playing,
   .lf-loader-glow,
@@ -429,6 +477,17 @@ h6 {
   .lf-loader-tag,
   .lf-sofa-line {
     animation-duration: 0.5s;
+  }
+
+  /* La decoración de Navidad no se acelera: se apaga. Las bombillas quedan
+     encendidas y fijas, y los destellos desaparecen del todo. */
+  .lf-luz {
+    animation: none;
+    opacity: 0.85;
+  }
+
+  .lf-destello {
+    display: none;
   }
 }
 

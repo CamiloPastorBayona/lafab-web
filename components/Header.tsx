@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { useCart } from "@/lib/cart";
 import { isLandingPath } from "@/lib/landings";
 import { UPLOADS } from "@/lib/cms";
+import LucesNavidad from "@/components/LucesNavidad";
 
 function CartIcon() {
   const { count, openCart } = useCart();
@@ -75,6 +76,10 @@ export default function Header() {
         scrolled ? "bg-ink/95 shadow-lg backdrop-blur-md" : "bg-ink/80 backdrop-blur-sm"
       }`}
     >
+      {/* Navidad. Va dentro del header para heredar su posición pegajosa y
+          cuelga hacia afuera con top-full, sobre lo que haya debajo. Se apaga
+          sola el 31 de diciembre. */}
+      <LucesNavidad />
       {/* gap y shrink-0: entre 768 y 840 px el nav de escritorio ya estaba
           dentro pero no cabía, así que flex encogía el enlace del logo y la
           imagen salía un 33 % más estrecha, pegada a "Inicio". */}
