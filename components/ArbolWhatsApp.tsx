@@ -1,14 +1,15 @@
 "use client";
 
-// Arbolito que asoma por detrás del botón flotante de WhatsApp.
+// Arbolito que se para sobre el botón flotante de WhatsApp.
 //
 // La regla que mandó el diseño: el círculo verde no se toca. Es lo que la
 // gente reconoce de lejos y es el botón que más contactos trae del sitio;
-// disfrazarlo de adorno costaría conversaciones. Así que el árbol va detrás,
-// sale por arriba y su base queda tapada por el propio botón.
+// disfrazarlo de adorno costaría conversaciones.
 //
-// Las bolas son del verde de WhatsApp, no rojas, para que el adorno se lea
-// como parte del botón y no como una calcomanía encima.
+// La primera versión dejaba el árbol asomando apenas por detrás y parecía una
+// antena. Ahora el árbol sale casi entero por encima y solo el tronco queda
+// tapado, así que el botón se lee como la base donde está plantado. Con eso
+// el adorno se entiende de una y el botón sigue intacto.
 //
 // Va antes del círculo en el orden del DOM a propósito: así el navegador
 // pinta el botón encima sin necesidad de pelear con z-index.
@@ -16,6 +17,8 @@
 import { useEffect, useState } from "react";
 import { navidadVigente } from "@/lib/navidad";
 
+// El verde de WhatsApp, el mismo del botón: las bolas se leen como parte del
+// adorno del botón y no como una calcomanía pegada encima.
 const VERDE = "#25D366";
 
 export default function ArbolWhatsApp() {
@@ -30,35 +33,50 @@ export default function ArbolWhatsApp() {
   return (
     <span
       aria-hidden="true"
-      className="pointer-events-none absolute bottom-[30px] right-[6px]"
+      className="pointer-events-none absolute bottom-[44px] right-[-2px]"
     >
-      <svg viewBox="0 0 44 50" className="h-[50px] w-[44px]">
-        {/* Los faldones. Relleno oscuro para que el árbol se recorte sobre
-            cualquier foto, y borde en oro como la guirnalda del header. */}
-        <g fill="#0D0D0D" fillOpacity="0.82" stroke="#cabba0" strokeWidth="1.2" strokeLinejoin="round">
-          <path d="M22 6 13.5 19h17L22 6Z" />
-          <path d="M22 15 9.5 31h25L22 15Z" />
-          <path d="M22 25 6 43h32L22 25Z" />
+      <svg viewBox="0 0 60 66" className="h-[66px] w-[60px]">
+        {/* El tronco, que es justo lo que queda detrás del botón */}
+        <rect x="26" y="50" width="8" height="12" rx="1.5" fill="#6b5a3e" />
+
+        {/* Los tres faldones. Relleno oscuro para que el árbol se recorte
+            sobre cualquier foto, y borde en oro como la guirnalda del header. */}
+        <g
+          fill="#0D0D0D"
+          fillOpacity="0.88"
+          stroke="#cabba0"
+          strokeWidth="1.5"
+          strokeLinejoin="round"
+        >
+          <path d="M30 7 19.5 23h21L30 7Z" />
+          <path d="M30 17 14.5 38h31L30 17Z" />
+          <path d="M30 29 9.5 54h41L30 29Z" />
         </g>
 
-        {/* La estrella: cuatro puntas, apenas insinuada */}
+        {/* La estrella */}
         <path
-          d="M22 1.5 23.2 4.4 26 5.6 23.2 6.8 22 9.7 20.8 6.8 18 5.6 20.8 4.4 22 1.5Z"
+          d="M30 1 31.6 4.9 35.5 6.5 31.6 8.1 30 12 28.4 8.1 24.5 6.5 28.4 4.9 30 1Z"
           fill="#cabba0"
         />
 
         {/* Las bolas, en el verde de WhatsApp */}
-        <circle cx="17.5" cy="17.5" r="2.1" fill={VERDE} />
-        <circle cx="27" cy="27.5" r="2.4" fill={VERDE} />
-        <circle cx="15" cy="37" r="2.4" fill={VERDE} />
-        <circle cx="30" cy="38.5" r="2.1" fill={VERDE} />
+        <g fill={VERDE}>
+          <circle cx="24.5" cy="20.5" r="2.7" />
+          <circle cx="36" cy="33.5" r="3" />
+          <circle cx="21" cy="36" r="2.4" />
+          <circle cx="17" cy="48.5" r="3" />
+          <circle cx="30" cy="45" r="2.5" />
+          <circle cx="42.5" cy="49" r="2.7" />
+        </g>
 
         {/* Un brillo tenue encima de cada bola para que no se vean planas */}
-        <g fill="#ffffff" fillOpacity="0.5">
-          <circle cx="16.9" cy="16.8" r="0.6" />
-          <circle cx="26.3" cy="26.7" r="0.7" />
-          <circle cx="14.3" cy="36.2" r="0.7" />
-          <circle cx="29.4" cy="37.8" r="0.6" />
+        <g fill="#ffffff" fillOpacity="0.55">
+          <circle cx="23.7" cy="19.7" r="0.8" />
+          <circle cx="35.1" cy="32.6" r="0.9" />
+          <circle cx="20.3" cy="35.3" r="0.7" />
+          <circle cx="16.1" cy="47.6" r="0.9" />
+          <circle cx="29.2" cy="44.2" r="0.75" />
+          <circle cx="41.7" cy="48.2" r="0.8" />
         </g>
       </svg>
     </span>

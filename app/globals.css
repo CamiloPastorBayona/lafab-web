@@ -304,6 +304,19 @@ h6 {
   animation: lf-sofa-draw 1.25s cubic-bezier(0.55, 0, 0.1, 1) forwards;
 }
 
+/* El arbolito de diciembre, que se dibuja junto al sofá. Lleva su propio
+   dasharray porque sus trazos son mucho más cortos: con los 620 del sofá, un
+   faldón de 60 unidades se quedaría invisible casi toda la animación y luego
+   aparecería de golpe. */
+.lf-tree-line {
+  stroke-dasharray: 150;
+  stroke-dashoffset: 150;
+}
+
+.lf-loader--playing .lf-tree-line {
+  animation: lf-sofa-draw 1.25s cubic-bezier(0.55, 0, 0.1, 1) forwards;
+}
+
 .lf-sofa {
   stroke: #f2d9ae;
   filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.55));
@@ -480,7 +493,8 @@ h6 {
   .lf-loader-logo,
   .lf-loader-line,
   .lf-loader-tag,
-  .lf-sofa-line {
+  .lf-sofa-line,
+  .lf-tree-line {
     animation-duration: 0.5s;
   }
 

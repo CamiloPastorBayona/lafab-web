@@ -14,6 +14,7 @@ import {
 } from "react";
 import { usePathname } from "next/navigation";
 import { UPLOADS } from "@/lib/cms";
+import { navidadVigente } from "@/lib/navidad";
 
 const LOGO = `${UPLOADS}/2026/11/lafab-blanco-600.webp`;
 const AUDIO_SRC = "/audiologo.mp3";
@@ -104,6 +105,9 @@ export default function IntroLoader() {
   const [showLampIntro, setShowLampIntro] = useState(false);
   const [loaderDurationMs, setLoaderDurationMs] = useState(QUICK_INTRO_DURATION_MS);
   const [cycle, setCycle] = useState(0);
+  // Igual que el resto de la decoración: la vigencia se mira en el navegador,
+  // no al generar la página, porque las páginas se sirven cacheadas.
+  const [navidad, setNavidad] = useState(false);
 
   const loaderRef = useRef<HTMLDivElement | null>(null);
   const homeSoundPrimedRef = useRef(false);
@@ -181,6 +185,10 @@ export default function IntroLoader() {
     },
     [playHomeSound, startVisualLoader]
   );
+
+  useEffect(() => {
+    if (navidadVigente()) setNavidad(true);
+  }, []);
 
   useEffect(() => {
     // El audiologo pesa casi medio mega y solo suena en el home: no tiene
@@ -390,10 +398,17 @@ export default function IntroLoader() {
 
           {showLampIntro ? (
             <>
-              {/* Sofá que se dibuja en línea dorada */}
+              {/* Sofá que se dibuja en línea dorada, y en diciembre un
+                  arbolito al lado, en el mismo trazo.
+
+                  El viewBox pasó de 240 a 300 de ancho para hacerle sitio al
+                  árbol, y el ancho en píxeles creció en la misma proporción:
+                  así el sofá se sigue viendo exactamente del mismo tamaño que
+                  antes y lo único que cambia es que entra el árbol a la
+                  derecha. */}
               <svg
-                className="lf-sofa mt-7 w-[220px] md:w-[260px]"
-                viewBox="0 0 240 120"
+                className="lf-sofa mt-7 w-[275px] md:w-[325px]"
+                viewBox="0 0 300 120"
                 fill="none"
                 stroke="#CABBA0"
                 strokeWidth="2.2"
@@ -411,6 +426,22 @@ export default function IntroLoader() {
                 {/* patas */}
                 <path className="lf-sofa-line" style={{ animationDelay: "1.55s" }} d="M44 86 L40 100" />
                 <path className="lf-sofa-line" style={{ animationDelay: "1.55s" }} d="M196 86 L200 100" />
+
+                {navidad && (
+                  <>
+                    {/* Arbolito. Se dibuja a la vez que el sofá, no después:
+                        el loader dura 2,2 s por una razón de rendimiento que
+                        ya costó corregir una vez, y alargarlo para que entre
+                        el adorno sería devolver el problema. */}
+                    <path className="lf-tree-line" style={{ animationDelay: "0.55s" }} d="M258 36 L247 55 L269 55 Z" />
+                    <path className="lf-tree-line" style={{ animationDelay: "0.8s" }} d="M258 48 L240 71 L276 71 Z" />
+                    <path className="lf-tree-line" style={{ animationDelay: "1.05s" }} d="M258 61 L232 88 L284 88 Z" />
+                    {/* El tronco */}
+                    <path className="lf-tree-line" style={{ animationDelay: "1.3s" }} d="M253 88 L253 99 L263 99 L263 88" />
+                    {/* La estrella */}
+                    <path className="lf-tree-line" style={{ animationDelay: "1.5s" }} d="M258 20 L259.8 25.5 L265 27.2 L259.8 29 L258 34.5 L256.2 29 L251 27.2 L256.2 25.5 Z" />
+                  </>
+                )}
               </svg>
 
               <span className="lf-loader-line mt-6 h-px w-24 bg-gold" />
