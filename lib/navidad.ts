@@ -18,9 +18,10 @@ export const NAVIDAD = {
 
   hasta: "2026-12-31T23:59:59-05:00",
 
-  // Pie de página. Corto y sin signos de apertura de más: es un saludo, no un
-  // anuncio.
-  saludo: "Feliz Navidad de parte de todo el taller",
+  // Pie de página. Habla de la casa, que es lo que sale del taller, en vez de
+  // felicitar en nombre de la empresa: "de parte del equipo" lo dice todo el
+  // mundo y no dice nada.
+  saludo: "Feliz Navidad. Que esta época tu casa se sienta más tuya.",
 } as const;
 
 export const NAVIDAD_FIN_MS = Date.parse(NAVIDAD.hasta);

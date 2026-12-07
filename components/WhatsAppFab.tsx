@@ -6,6 +6,7 @@
 import { usePathname } from "next/navigation";
 import { WHATSAPP } from "@/lib/content";
 import { trackContact } from "@/lib/analytics";
+import ArbolWhatsApp from "@/components/ArbolWhatsApp";
 
 // Donde el cliente está llenando sus datos, el botón estorba: en móvil se monta
 // encima del campo de la ciudad. En esas dos páginas no aparece; el enlace de
@@ -28,6 +29,11 @@ export default function WhatsAppFab() {
       <span className="pointer-events-none hidden translate-x-2 rounded-full bg-ink px-4 py-2 text-sm font-medium text-white opacity-0 shadow-lg transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100 md:block">
         ¿Hablamos?
       </span>
+      {/* Navidad: el arbolito asoma por detrás. Va antes del círculo en el
+          orden del DOM para que el botón se pinte encima sin pelear con
+          z-index. Se apaga solo el 31 de diciembre. */}
+      <ArbolWhatsApp />
+
       <span className="relative flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] shadow-[0_8px_24px_rgba(37,211,102,0.45)] transition-transform duration-300 group-hover:scale-105">
         <span className="absolute inset-0 animate-ping rounded-full bg-[#25D366] opacity-30" />
         <svg

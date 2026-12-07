@@ -5,7 +5,7 @@ import Link from "next/link";
 import { WHATSAPP } from "@/lib/content";
 import { UPLOADS as BASE } from "@/lib/cms";
 import { srcSetDe } from "@/lib/imagenes";
-import DestellosNavidad from "@/components/DestellosNavidad";
+import NieveNavidad from "@/components/NieveNavidad";
 
 
 type Slide = {
@@ -178,9 +178,9 @@ export default function Hero() {
         </div>
       ))}
 
-      {/* Navidad: capa de destellos entre la foto y el texto. Se apaga sola
-          el 31 de diciembre. */}
-      <DestellosNavidad />
+      {/* Navidad: la nieve va entre la foto y el texto. Se apaga sola el 31
+          de diciembre. */}
+      <NieveNavidad />
 
       {/* Contenido del slide activo (centrado) */}
       <div className="relative z-10 mx-auto flex min-h-screen max-w-site items-center justify-center px-4 text-center md:px-6">

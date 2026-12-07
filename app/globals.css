@@ -438,28 +438,33 @@ h6 {
   animation-iteration-count: infinite;
 }
 
-/* Navidad: los destellos que bajan sobre la portada.
-   Caen 120vh para entrar y salir fuera de cuadro, y se mecen de lado con un
-   translateX pequeño para que no parezcan caer por un riel. */
-@keyframes lf-destello {
+/* Navidad: la nieve que baja sobre la portada.
+   Entra y sale fuera de cuadro. El punto del 50 % es lo que la hace parecer
+   nieve y no lluvia: desplaza el copo a un lado y al final lo devuelve, así
+   que baja meciéndose en vez de por un riel. Cada copo trae su desvío en
+   --lf-nieve-x para que no se mezan todos igual. */
+@keyframes lf-nieve {
   0% {
-    transform: translate3d(0, -10vh, 0);
+    transform: translate3d(0, -8vh, 0);
     opacity: 0;
   }
-  12% {
-    opacity: var(--lf-destello-op, 0.5);
+  10% {
+    opacity: var(--lf-nieve-op, 0.45);
+  }
+  50% {
+    transform: translate3d(var(--lf-nieve-x, 18px), 50vh, 0);
   }
   88% {
-    opacity: var(--lf-destello-op, 0.5);
+    opacity: var(--lf-nieve-op, 0.45);
   }
   100% {
-    transform: translate3d(14px, 110vh, 0);
+    transform: translate3d(calc(var(--lf-nieve-x, 18px) * -0.5), 108vh, 0);
     opacity: 0;
   }
 }
 
-.lf-destello {
-  animation-name: lf-destello;
+.lf-nieve {
+  animation-name: lf-nieve;
   animation-timing-function: linear;
   animation-iteration-count: infinite;
   will-change: transform;
@@ -480,13 +485,13 @@ h6 {
   }
 
   /* La decoración de Navidad no se acelera: se apaga. Las bombillas quedan
-     encendidas y fijas, y los destellos desaparecen del todo. */
+     encendidas y fijas, y la nieve desaparece del todo. */
   .lf-luz {
     animation: none;
     opacity: 0.85;
   }
 
-  .lf-destello {
+  .lf-nieve {
     display: none;
   }
 }

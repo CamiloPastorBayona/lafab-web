@@ -11,6 +11,12 @@
 //     misma altura parece un render; así parece colgada a mano.
 //   · El parpadeo es un respiro lento y desfasado, no un intermitente. Cada
 //     bombilla trae su duración y su retraso para que nunca encajen en patrón.
+//   · Debajo de la guirnalda va un velo oscuro que se desvanece, y cada
+//     bombilla lleva un anillo negro pegado al vidrio. Sin eso, sobre las
+//     zonas claras de la foto del hero las bombillas desaparecían: oro claro
+//     contra una pared beige al sol no contrasta con nada. El velo arranca
+//     del color del header, así que no se lee como una banda pegada sino
+//     como la sombra que proyecta la barra.
 //
 // Va dentro del header y hereda su posición pegajosa, así que baja con él al
 // hacer scroll. `pointer-events-none` para que no se coma ningún clic del menú.
@@ -66,14 +72,18 @@ export default function LucesNavidad() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute inset-x-0 top-full h-7 overflow-hidden"
+      className="pointer-events-none absolute inset-x-0 top-full h-10 overflow-hidden"
+      style={{
+        background:
+          "linear-gradient(180deg, rgba(13,13,13,.62) 0%, rgba(13,13,13,.34) 40%, rgba(13,13,13,.10) 72%, rgba(13,13,13,0) 100%)",
+      }}
     >
       <div className="mx-auto flex h-full max-w-site items-start justify-between px-3 md:px-5">
         {BOMBILLAS.map((b, i) => (
           <span key={i} className="flex flex-col items-center">
             {/* El hilo */}
             <span
-              className="w-px bg-white/25"
+              className="w-px bg-white/35"
               style={{ height: `${b.hilo}px` }}
             />
             {/* La bombilla */}
@@ -81,7 +91,7 @@ export default function LucesNavidad() {
               className="lf-luz block h-[5px] w-[5px] rounded-full"
               style={{
                 background: TONOS[b.tono],
-                boxShadow: `0 0 5px 1px ${TONOS[b.tono]}cc, 0 0 13px 3px ${TONOS[b.tono]}4d`,
+                boxShadow: `0 0 0 0.8px rgba(0,0,0,.5), 0 0 6px 1.5px ${TONOS[b.tono]}e6, 0 0 16px 4px ${TONOS[b.tono]}59`,
                 animationDuration: `${b.dur}s`,
                 animationDelay: `${b.esp}s`,
               }}
