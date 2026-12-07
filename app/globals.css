@@ -304,17 +304,34 @@ h6 {
   animation: lf-sofa-draw 1.25s cubic-bezier(0.55, 0, 0.1, 1) forwards;
 }
 
-/* El arbolito de diciembre, que se dibuja junto al sofá. Lleva su propio
-   dasharray porque sus trazos son mucho más cortos: con los 620 del sofá, un
-   faldón de 60 unidades se quedaría invisible casi toda la animación y luego
-   aparecería de golpe. */
-.lf-tree-line {
-  stroke-dasharray: 150;
-  stroke-dashoffset: 150;
+/* La guirnalda de diciembre, que se cuelga sobre el sofá de la intro. Lleva
+   su propio dasharray porque sus trazos son mucho más cortos que los del
+   sofá: con los 620 de allá, un hilo de 6 unidades se quedaría invisible casi
+   toda la animación y luego aparecería de golpe. */
+.lf-guirnalda-line {
+  stroke-dasharray: 260;
+  stroke-dashoffset: 260;
 }
 
-.lf-loader--playing .lf-tree-line {
+.lf-loader--playing .lf-guirnalda-line {
   animation: lf-sofa-draw 1.25s cubic-bezier(0.55, 0, 0.1, 1) forwards;
+}
+
+/* Las bombillas de esa guirnalda. Arrancan en el 25 % de opacidad, que es lo
+   que las hace parecer apagadas, y se encienden desfasadas. */
+@keyframes lf-luz-intro {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.lf-guirnalda-luz {
+  opacity: 0.25;
+  animation: lf-luz-intro 2.6s ease-in-out infinite backwards;
 }
 
 .lf-sofa {
@@ -494,8 +511,14 @@ h6 {
   .lf-loader-line,
   .lf-loader-tag,
   .lf-sofa-line,
-  .lf-tree-line {
+  .lf-guirnalda-line {
     animation-duration: 0.5s;
+  }
+
+  /* Las bombillas de la intro quedan encendidas y quietas. */
+  .lf-guirnalda-luz {
+    animation: none;
+    opacity: 0.85;
   }
 
   /* La decoración de Navidad no se acelera: se apaga. Las bombillas quedan

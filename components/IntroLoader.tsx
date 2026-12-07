@@ -398,17 +398,17 @@ export default function IntroLoader() {
 
           {showLampIntro ? (
             <>
-              {/* Sofá que se dibuja en línea dorada, y en diciembre un
-                  arbolito al lado, en el mismo trazo.
+              {/* Sofá que se dibuja en línea dorada, y en diciembre una
+                  guirnalda colgada encima, en el mismo trazo.
 
-                  El viewBox pasó de 240 a 300 de ancho para hacerle sitio al
-                  árbol, y el ancho en píxeles creció en la misma proporción:
-                  así el sofá se sigue viendo exactamente del mismo tamaño que
-                  antes y lo único que cambia es que entra el árbol a la
-                  derecha. */}
+                  Hubo tres intentos de poner un arbolito aquí y los tres se
+                  veían de ícono barato: un árbol dibujado a mano con paths no
+                  aguanta al lado de un sofá que sí está bien dibujado. La
+                  guirnalda son dos curvas y unos círculos, formas que sí
+                  salen limpias, y además repite las luces del header. */}
               <svg
-                className="lf-sofa mt-7 w-[275px] md:w-[325px]"
-                viewBox="0 0 300 120"
+                className="lf-sofa mt-7 w-[220px] md:w-[260px]"
+                viewBox="0 0 240 120"
                 fill="none"
                 stroke="#CABBA0"
                 strokeWidth="2.2"
@@ -429,17 +429,35 @@ export default function IntroLoader() {
 
                 {navidad && (
                   <>
-                    {/* Arbolito. Se dibuja a la vez que el sofá, no después:
-                        el loader dura 2,2 s por una razón de rendimiento que
-                        ya costó corregir una vez, y alargarlo para que entre
-                        el adorno sería devolver el problema. */}
-                    <path className="lf-tree-line" style={{ animationDelay: "0.55s" }} d="M258 36 L247 55 L269 55 Z" />
-                    <path className="lf-tree-line" style={{ animationDelay: "0.8s" }} d="M258 48 L240 71 L276 71 Z" />
-                    <path className="lf-tree-line" style={{ animationDelay: "1.05s" }} d="M258 61 L232 88 L284 88 Z" />
-                    {/* El tronco */}
-                    <path className="lf-tree-line" style={{ animationDelay: "1.3s" }} d="M253 88 L253 99 L263 99 L263 88" />
-                    {/* La estrella */}
-                    <path className="lf-tree-line" style={{ animationDelay: "1.5s" }} d="M258 20 L259.8 25.5 L265 27.2 L259.8 29 L258 34.5 L256.2 29 L251 27.2 L256.2 25.5 Z" />
+                    {/* El cable, colgando de lado a lado por encima del sofá */}
+                    <path
+                      className="lf-guirnalda-line"
+                      style={{ animationDelay: "0.5s" }}
+                      strokeWidth="1.6"
+                      d="M8 14 Q120 44 232 14"
+                    />
+                    {/* Los hilos. Cuelgan de puntos calculados sobre la curva
+                        del cable, no a ojo, y ninguna bombilla baja de y=38:
+                        el espaldar del sofá empieza en 40 y a ojo se montaban
+                        encima. */}
+                    <g className="lf-guirnalda-line" style={{ animationDelay: "0.85s" }} strokeWidth="1.4">
+                      <path d="M30.4 19.4 L30.4 24.4" />
+                      <path d="M64 25.3 L64 30.3" />
+                      <path d="M97.6 28.4 L97.6 33.4" />
+                      <path d="M142.4 28.4 L142.4 33.4" />
+                      <path d="M176 25.3 L176 30.3" />
+                      <path d="M209.6 19.4 L209.6 24.4" />
+                    </g>
+                    {/* Las bombillas. Empiezan apagadas y se encienden
+                        desfasadas, igual que las del header. */}
+                    <g fill="#f2d9ae" stroke="none">
+                      <circle className="lf-guirnalda-luz" style={{ animationDelay: "1s" }} cx="30.4" cy="26.9" r="2.6" />
+                      <circle className="lf-guirnalda-luz" style={{ animationDelay: "1.6s" }} cx="64" cy="32.8" r="2.6" />
+                      <circle className="lf-guirnalda-luz" style={{ animationDelay: "2.2s" }} cx="97.6" cy="35.9" r="2.6" />
+                      <circle className="lf-guirnalda-luz" style={{ animationDelay: "1.3s" }} cx="142.4" cy="35.9" r="2.6" />
+                      <circle className="lf-guirnalda-luz" style={{ animationDelay: "1.9s" }} cx="176" cy="32.8" r="2.6" />
+                      <circle className="lf-guirnalda-luz" style={{ animationDelay: "2.5s" }} cx="209.6" cy="26.9" r="2.6" />
+                    </g>
                   </>
                 )}
               </svg>
