@@ -35,11 +35,11 @@ export const ENTREGAS: Entrega[] = [
   // orden alterna categorías para que la vista "Todas" no muestre
   // cuatro muebles iguales seguidos.
   {
-    src: `${U}/2026/12/mueble-de-tv-y-vitrina-iluminada-en-microcemento-lafab-medellin.webp`,
-    srcSet: `${U}/2026/12/mueble-de-tv-y-vitrina-iluminada-en-microcemento-lafab-medellin-225x300.webp 225w, ${U}/2026/12/mueble-de-tv-y-vitrina-iluminada-en-microcemento-lafab-medellin-700x933.webp 700w, ${U}/2026/12/mueble-de-tv-y-vitrina-iluminada-en-microcemento-lafab-medellin-768x1024.webp 768w, ${U}/2026/12/mueble-de-tv-y-vitrina-iluminada-en-microcemento-lafab-medellin.webp 960w`,
+    src: `${U}/2026/12/cocina-en-madera-con-barra-de-vitrinas-iluminadas-lafab-medellin.webp`,
+    srcSet: `${U}/2026/12/cocina-en-madera-con-barra-de-vitrinas-iluminadas-lafab-medellin-225x300.webp 225w, ${U}/2026/12/cocina-en-madera-con-barra-de-vitrinas-iluminadas-lafab-medellin-700x933.webp 700w, ${U}/2026/12/cocina-en-madera-con-barra-de-vitrinas-iluminadas-lafab-medellin-768x1024.webp 768w, ${U}/2026/12/cocina-en-madera-con-barra-de-vitrinas-iluminadas-lafab-medellin.webp 960w`,
     w: 960,
     h: 1280,
-    alt: "Mueble de TV en microcemento con vitrina iluminada en madera y perfil negro",
+    alt: "Cocina en madera con barra de vitrinas iluminadas y muebles altos con luz LED",
     cat: "carpinteria",
   },
   {
@@ -51,6 +51,14 @@ export const ENTREGAS: Entrega[] = [
     cat: "alcobas",
   },
   {
+    src: `${U}/2026/12/mueble-de-tv-y-vitrina-iluminada-en-microcemento-lafab-medellin.webp`,
+    srcSet: `${U}/2026/12/mueble-de-tv-y-vitrina-iluminada-en-microcemento-lafab-medellin-225x300.webp 225w, ${U}/2026/12/mueble-de-tv-y-vitrina-iluminada-en-microcemento-lafab-medellin-700x933.webp 700w, ${U}/2026/12/mueble-de-tv-y-vitrina-iluminada-en-microcemento-lafab-medellin-768x1024.webp 768w, ${U}/2026/12/mueble-de-tv-y-vitrina-iluminada-en-microcemento-lafab-medellin.webp 960w`,
+    w: 960,
+    h: 1280,
+    alt: "Mueble de TV en microcemento con vitrina iluminada en madera y perfil negro",
+    cat: "carpinteria",
+  },
+  {
     src: `${U}/2026/12/poltrona-en-cuero-cafe-con-base-metalica-negra-lafab-medellin.webp`,
     srcSet: `${U}/2026/12/poltrona-en-cuero-cafe-con-base-metalica-negra-lafab-medellin-225x300.webp 225w, ${U}/2026/12/poltrona-en-cuero-cafe-con-base-metalica-negra-lafab-medellin-700x933.webp 700w, ${U}/2026/12/poltrona-en-cuero-cafe-con-base-metalica-negra-lafab-medellin-768x1024.webp 768w, ${U}/2026/12/poltrona-en-cuero-cafe-con-base-metalica-negra-lafab-medellin-1000x1333.webp 1000w, ${U}/2026/12/poltrona-en-cuero-cafe-con-base-metalica-negra-lafab-medellin.webp 1050w`,
     w: 1050,
@@ -59,11 +67,11 @@ export const ENTREGAS: Entrega[] = [
     cat: "poltronas",
   },
   {
-    src: `${U}/2026/12/vestier-en-madera-con-puertas-de-vidrio-y-luz-led-lafab-medellin.webp`,
-    srcSet: `${U}/2026/12/vestier-en-madera-con-puertas-de-vidrio-y-luz-led-lafab-medellin-225x300.webp 225w, ${U}/2026/12/vestier-en-madera-con-puertas-de-vidrio-y-luz-led-lafab-medellin-700x933.webp 700w, ${U}/2026/12/vestier-en-madera-con-puertas-de-vidrio-y-luz-led-lafab-medellin-768x1024.webp 768w, ${U}/2026/12/vestier-en-madera-con-puertas-de-vidrio-y-luz-led-lafab-medellin.webp 960w`,
+    src: `${U}/2026/12/mueble-de-bano-flotante-con-espejo-circular-retroiluminado-lafab-medellin.webp`,
+    srcSet: `${U}/2026/12/mueble-de-bano-flotante-con-espejo-circular-retroiluminado-lafab-medellin-225x300.webp 225w, ${U}/2026/12/mueble-de-bano-flotante-con-espejo-circular-retroiluminado-lafab-medellin-700x933.webp 700w, ${U}/2026/12/mueble-de-bano-flotante-con-espejo-circular-retroiluminado-lafab-medellin-768x1024.webp 768w, ${U}/2026/12/mueble-de-bano-flotante-con-espejo-circular-retroiluminado-lafab-medellin.webp 960w`,
     w: 960,
     h: 1280,
-    alt: "Vestier en madera con puertas de vidrio, perfil negro y luz LED",
+    alt: "Mueble de baño flotante con mesón en mármol y espejo circular retroiluminado",
     cat: "carpinteria",
   },
   {
@@ -73,6 +81,14 @@ export const ENTREGAS: Entrega[] = [
     h: 1400,
     alt: "Sofá beige frente a un ventanal con vista a las montañas",
     cat: "salas",
+  },
+  {
+    src: `${U}/2026/12/vestier-en-madera-con-puertas-de-vidrio-y-luz-led-lafab-medellin.webp`,
+    srcSet: `${U}/2026/12/vestier-en-madera-con-puertas-de-vidrio-y-luz-led-lafab-medellin-225x300.webp 225w, ${U}/2026/12/vestier-en-madera-con-puertas-de-vidrio-y-luz-led-lafab-medellin-700x933.webp 700w, ${U}/2026/12/vestier-en-madera-con-puertas-de-vidrio-y-luz-led-lafab-medellin-768x1024.webp 768w, ${U}/2026/12/vestier-en-madera-con-puertas-de-vidrio-y-luz-led-lafab-medellin.webp 960w`,
+    w: 960,
+    h: 1280,
+    alt: "Vestier en madera con puertas de vidrio, perfil negro y luz LED",
+    cat: "carpinteria",
   },
   {
     src: `${U}/2026/10/comedor-de-madera-con-seis-sillas-tapizadas-lafab-medellin.webp`,
