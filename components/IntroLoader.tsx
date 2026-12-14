@@ -22,7 +22,8 @@ const AUDIO_SRC = "/audiologo.mp3";
 // grabación real de cascabeles (Pixabay, licencia de uso comercial sin
 // atribución), estirada un 26 % para que su sacudida de 120 por minuto calce
 // con los 95 del audiologo, y con la fase corrida para que el primer golpe
-// caiga en el primer acento de la música. La pieza de marca no se toca: el
+// caiga en el primer acento de la música, y mezclada 22 dB por debajo. La
+// pieza de marca no se toca: el
 // 1 de enero vuelve sola a sonar el archivo de siempre.
 const AUDIO_SRC_NAVIDAD = "/audiologo-navidad.mp3";
 
