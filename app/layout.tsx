@@ -46,6 +46,17 @@ export const metadata: Metadata = {
     icon: `${UPLOADS}/2024/11/cropped-favicon-lafab-270x270.png`,
   },
   robots: { index: true, follow: true },
+  // Verificación de Search Console.
+  //
+  // Va por etiqueta meta y no por el método de Google Analytics, que era el
+  // camino corto: el verificador de Google lee el HTML del servidor y GA4 lo
+  // inyecta Next con JavaScript, así que no lo encuentra y falla. Esta etiqueta
+  // sí sale en el HTML inicial de todas las páginas.
+  //
+  // No se puede borrar aunque la verificación ya esté hecha: Google la vuelve a
+  // comprobar cada cierto tiempo y si desaparece, la propiedad se cae y se
+  // pierde el histórico. Ya pasó una vez.
+  verification: { google: "Aw1zVXpUc17KYwEjUtfi10lZMhkvcmvLgdeBogak2as" },
   // Canónica siempre al dominio propio: el alias *.vercel.app no compite.
   alternates: { canonical: "./" },
   // Imagen por defecto al compartir. Sin esto, la portada, la tienda y las
