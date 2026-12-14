@@ -434,29 +434,30 @@ export default function IntroLoader() {
                       className="lf-guirnalda-line"
                       style={{ animationDelay: "0.5s" }}
                       strokeWidth="1.6"
-                      d="M8 14 Q120 44 232 14"
+                      d="M8 8 Q120 32 232 8"
                     />
                     {/* Los hilos. Cuelgan de puntos calculados sobre la curva
-                        del cable, no a ojo, y ninguna bombilla baja de y=38:
-                        el espaldar del sofá empieza en 40 y a ojo se montaban
-                        encima. */}
+                        del cable, no a ojo. La bombilla más baja queda en
+                        y=29,6 y el espaldar del sofá empieza en 40: diez
+                        unidades de aire. Antes el cable colgaba hasta 44 y las
+                        del centro casi tocaban el mueble. */}
                     <g className="lf-guirnalda-line" style={{ animationDelay: "0.85s" }} strokeWidth="1.4">
-                      <path d="M30.4 19.4 L30.4 24.4" />
-                      <path d="M64 25.3 L64 30.3" />
-                      <path d="M97.6 28.4 L97.6 33.4" />
-                      <path d="M142.4 28.4 L142.4 33.4" />
-                      <path d="M176 25.3 L176 30.3" />
-                      <path d="M209.6 19.4 L209.6 24.4" />
+                      <path d="M30.4 12.3 L30.4 17.3" />
+                      <path d="M64 17 L64 22" />
+                      <path d="M97.6 19.5 L97.6 24.5" />
+                      <path d="M142.4 19.5 L142.4 24.5" />
+                      <path d="M176 17 L176 22" />
+                      <path d="M209.6 12.3 L209.6 17.3" />
                     </g>
                     {/* Las bombillas. Empiezan apagadas y se encienden
                         desfasadas, igual que las del header. */}
                     <g fill="#f2d9ae" stroke="none">
-                      <circle className="lf-guirnalda-luz" style={{ animationDelay: "1s" }} cx="30.4" cy="26.9" r="2.6" />
-                      <circle className="lf-guirnalda-luz" style={{ animationDelay: "1.6s" }} cx="64" cy="32.8" r="2.6" />
-                      <circle className="lf-guirnalda-luz" style={{ animationDelay: "2.2s" }} cx="97.6" cy="35.9" r="2.6" />
-                      <circle className="lf-guirnalda-luz" style={{ animationDelay: "1.3s" }} cx="142.4" cy="35.9" r="2.6" />
-                      <circle className="lf-guirnalda-luz" style={{ animationDelay: "1.9s" }} cx="176" cy="32.8" r="2.6" />
-                      <circle className="lf-guirnalda-luz" style={{ animationDelay: "2.5s" }} cx="209.6" cy="26.9" r="2.6" />
+                      <circle className="lf-guirnalda-luz" style={{ animationDelay: "1s" }} cx="30.4" cy="19.8" r="2.6" />
+                      <circle className="lf-guirnalda-luz" style={{ animationDelay: "1.6s" }} cx="64" cy="24.5" r="2.6" />
+                      <circle className="lf-guirnalda-luz" style={{ animationDelay: "2.2s" }} cx="97.6" cy="27" r="2.6" />
+                      <circle className="lf-guirnalda-luz" style={{ animationDelay: "1.3s" }} cx="142.4" cy="27" r="2.6" />
+                      <circle className="lf-guirnalda-luz" style={{ animationDelay: "1.9s" }} cx="176" cy="24.5" r="2.6" />
+                      <circle className="lf-guirnalda-luz" style={{ animationDelay: "2.5s" }} cx="209.6" cy="19.8" r="2.6" />
                     </g>
                   </>
                 )}
