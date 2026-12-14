@@ -134,6 +134,7 @@ export default function Header() {
             target="_blank"
             rel="noopener noreferrer"
             className="hidden rounded-full bg-gold px-5 py-2 text-sm font-semibold text-ink transition-transform hover:scale-105 md:inline-block"
+            data-wa="header"
           >
             Escríbenos
           </a>
@@ -181,6 +182,7 @@ export default function Header() {
             target="_blank"
             rel="noopener noreferrer"
             className="mt-2 block rounded-full bg-gold px-5 py-2 text-center font-semibold text-ink"
+            data-wa="header-movil"
           >
             Escríbenos
           </a>

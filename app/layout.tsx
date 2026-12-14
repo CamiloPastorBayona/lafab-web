@@ -18,6 +18,7 @@ import { UPLOADS } from "@/lib/cms";
 import { jsonLd } from "@/components/RatingJsonLd";
 import BarraPromo from "@/components/BarraPromo";
 import BarraTemporada from "@/components/BarraTemporada";
+import RastreoWhatsApp from "@/components/RastreoWhatsApp";
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -141,6 +142,9 @@ export default function RootLayout({
           <main className="min-h-screen">{children}</main>
           <Footer />
           <WhatsAppFab />
+          {/* Mide los clics que se van a WhatsApp desde cualquier parte del
+              sitio. No pinta nada. */}
+          <RastreoWhatsApp />
           <ImageGuard />
         </CartProvider>
       </body>

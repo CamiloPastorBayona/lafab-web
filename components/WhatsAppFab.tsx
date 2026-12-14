@@ -1,11 +1,15 @@
 "use client";
 
-// Botón flotante de WhatsApp, visible en todo el sitio. Dispara evento de
-// contacto (GA4 generate_lead + Pixel Contact) al hacer clic.
+// Botón flotante de WhatsApp, visible en todo el sitio.
+//
+// Ya no dispara el evento por su cuenta: de eso se encarga RastreoWhatsApp,
+// que escucha en el documento y mide los veinte sitios del sitio que enlazan
+// a WhatsApp, no solo este. Lo único que aporta aquí es el data-wa, que es lo
+// que permite distinguir en el informe los clics del botón flotante de los
+// que salen del header o de una ficha de producto.
 
 import { usePathname } from "next/navigation";
 import { WHATSAPP } from "@/lib/content";
-import { trackContact } from "@/lib/analytics";
 
 // Donde el cliente está llenando sus datos, el botón estorba: en móvil se monta
 // encima del campo de la ciudad. En esas dos páginas no aparece; el enlace de
@@ -21,7 +25,7 @@ export default function WhatsAppFab() {
       href={WHATSAPP}
       target="_blank"
       rel="noopener noreferrer"
-      onClick={() => trackContact("whatsapp_fab")}
+      data-wa="boton-flotante"
       aria-label="Escríbenos por WhatsApp"
       className="group fixed bottom-5 right-5 z-40 flex items-center gap-2"
     >
