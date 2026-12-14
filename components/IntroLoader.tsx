@@ -18,6 +18,17 @@ import { navidadVigente } from "@/lib/navidad";
 
 const LOGO = `${UPLOADS}/2026/11/lafab-blanco-600.webp`;
 const AUDIO_SRC = "/audiologo.mp3";
+// Mismo audiologo con una capa de cascabeles encima, para diciembre. Es una
+// grabación real de cascabeles (Pixabay, licencia de uso comercial sin
+// atribución), estirada un 26 % para que su sacudida de 120 por minuto calce
+// con los 95 del audiologo, y con la fase corrida para que el primer golpe
+// caiga en el primer acento de la música. La pieza de marca no se toca: el
+// 1 de enero vuelve sola a sonar el archivo de siempre.
+const AUDIO_SRC_NAVIDAD = "/audiologo-navidad.mp3";
+
+function fuenteAudio() {
+  return navidadVigente() ? AUDIO_SRC_NAVIDAD : AUDIO_SRC;
+}
 const HOME_PATHS = new Set(["/", "/inicio"]);
 // Era 4540. La capa es opaca y a pantalla completa, así que Google medía el
 // texto del propio loader como el LCP de la portada: 3,7 s en móvil, con el
@@ -51,7 +62,7 @@ function prepareAudio(audio: HTMLAudioElement) {
 
 function getAudio() {
   if (!audioEl) {
-    audioEl = new Audio(AUDIO_SRC);
+    audioEl = new Audio(fuenteAudio());
     prepareAudio(audioEl);
   }
   return audioEl;
