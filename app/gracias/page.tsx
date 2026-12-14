@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useCart } from "@/lib/cart";
 import Ico from "@/components/LandingIcons";
-import { tomaCompra, trackPurchase } from "@/lib/analytics";
+import { registraCompraDeRetorno } from "@/lib/analytics";
 
 function Gracias() {
   const params = useSearchParams();
@@ -20,13 +20,19 @@ function Gracias() {
     clear();
   }, [clear]);
 
-  // Registra la venta en GA4 y en el pixel de Meta. tomaCompra() la entrega
-  // una sola vez, así recargar esta página no duplica la conversión.
+  // Registra la venta en GA4 y en el pixel de Meta. Usa lo que guardó el
+  // checkout y, si la pestaña cambió durante el pago, cae a los datos que
+  // WooCommerce manda en la URL. No cuenta dos veces el mismo pedido ni
+  // reporta un pago fallido.
   useEffect(() => {
-    const compra = tomaCompra();
-    if (!compra) return;
-    trackPurchase(compra.pedido, compra.items, compra.total);
-    if (compra.documento) setDocumento(compra.documento);
+    const { documento: doc } = registraCompraDeRetorno({
+      pedido,
+      estado: params.get("estado"),
+      total: params.get("total"),
+    });
+    if (doc) setDocumento(doc);
+    // Solo al montar: los parámetros de esta página no cambian sin recargar.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return (
