@@ -63,9 +63,9 @@ export const CATEGORIES: Record<string, CategoryConfig> = {
     excludeCatId: 103, // excluye Poltronas
     eyebrow: "Sofás",
     h1: "Sofás a la medida en Medellín",
-    metaTitle: "Sofás a la medida en Medellín",
+    metaTitle: "Sofás a la medida en Medellín: lineales y en L",
     metaDescription:
-      "Sofás a la medida en Medellín: lineales y en L, con telas antifluido y pet friendly. Fabricación propia y envío a todo el país. ¡Cotiza el tuyo!",
+      "Más de 20 modelos que fabricamos en el taller de Itagüí con la medida, la tela y el color que elijas. Antifluido y pet friendly. Envío a toda Colombia.",
     keywords: [
       "sofás a la medida Medellín",
       "sofás en L Medellín",
@@ -96,7 +96,7 @@ export const CATEGORIES: Record<string, CategoryConfig> = {
     h1: "Sofás lineales a la medida en Medellín",
     metaTitle: "Sofás lineales a la medida en Medellín",
     metaDescription:
-      "Sofás lineales a la medida en Medellín: el clásico que funciona en cualquier sala. Telas antifluido y pet friendly, fabricación propia. ¡Cotiza el tuyo!",
+      "Desde dos puestos hasta el largo que te sirva, en la tela y el color que elijas. Fabricación propia en el taller de Itagüí y envío a toda Colombia.",
     keywords: [
       "sofás lineales Medellín",
       "sofá lineal a la medida",
@@ -126,7 +126,7 @@ export const CATEGORIES: Record<string, CategoryConfig> = {
     h1: "Sofás en L a la medida en Medellín",
     metaTitle: "Sofás en L a la medida en Medellín",
     metaDescription:
-      "Sofás en L a la medida en Medellín: aprovechan la esquina y suman puestos. Telas antifluido y pet friendly, fabricación propia. ¡Cotízalo!",
+      "Aprovechas la esquina y sumas puestos sin ocupar más sala. Eliges el largo de cada lado, hacia dónde va la esquina y la tela. Envío a toda Colombia.",
     keywords: [
       "sofás en L Medellín",
       "sofás angulares Medellín",
@@ -154,9 +154,9 @@ export const CATEGORIES: Record<string, CategoryConfig> = {
     catId: 154, // Comedor
     eyebrow: "Comedores",
     h1: "Comedores de madera en Medellín",
-    metaTitle: "Comedores de madera a la medida en Medellín",
+    metaTitle: "Comedores de madera en Medellín: 4, 6 y 8 puestos",
     metaDescription:
-      "Comedores de madera a la medida en Medellín: 4, 6 y más puestos, diseño atemporal y fabricación propia. Envío a todo el país. ¡Cotiza el tuyo!",
+      "Mesa y sillas en roble, con base en madera o en hierro, hechas a la medida en nuestro taller de Itagüí. Eliges puestos y acabado. Envío a toda Colombia.",
     keywords: [
       "comedores de madera Medellín",
       "mesa de comedor 6 puestos",
@@ -183,9 +183,9 @@ export const CATEGORIES: Record<string, CategoryConfig> = {
     // mesas de noche. No se dice "cama" para referirse al conjunto, aunque el
     // término sí se conserva en el texto de SEO porque es lo que la gente busca.
     h1: "Alcobas a la medida en Medellín",
-    metaTitle: "Alcobas a la medida en Medellín",
+    metaTitle: "Juegos de alcoba a la medida en Medellín",
     metaDescription:
-      "Alcobas a la medida en Medellín: espaldar tapizado, base de cama y dos mesas de noche, en matrimonial, queen y king. Fabricación propia y envío nacional.",
+      "Espaldar tapizado, base de cama y dos mesas de noche, en matrimonial, queen o king. Lo fabricamos en el taller de Itagüí y lo llevamos a toda Colombia.",
     keywords: [
       "alcobas a la medida Medellín",
       "camas tapizadas Medellín",
@@ -211,9 +211,9 @@ export const CATEGORIES: Record<string, CategoryConfig> = {
     catId: 103, // Poltronas
     eyebrow: "Poltronas",
     h1: "Poltronas a la medida en Medellín",
-    metaTitle: "Poltronas a la medida en Medellín",
+    metaTitle: "Poltronas modernas a la medida en Medellín",
     metaDescription:
-      "Poltronas a la medida en Medellín: cómodas, elegantes y en la tela que elijas. Fabricación propia en Itagüí y envío a todo el país.",
+      "La silla poltrona que le falta a tu sala o a tu alcoba: eliges tela, color y medidas, y la fabricamos en el taller de Itagüí. Envío a toda Colombia.",
     keywords: [
       "poltronas Medellín",
       "poltrona a la medida",
