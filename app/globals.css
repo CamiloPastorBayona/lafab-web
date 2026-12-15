@@ -304,6 +304,36 @@ h6 {
   animation: lf-sofa-draw 1.25s cubic-bezier(0.55, 0, 0.1, 1) forwards;
 }
 
+/* La guirnalda de diciembre, que se cuelga sobre el sofá de la intro. Lleva
+   su propio dasharray porque sus trazos son mucho más cortos que los del
+   sofá: con los 620 de allá, un hilo de 6 unidades se quedaría invisible casi
+   toda la animación y luego aparecería de golpe. */
+.lf-guirnalda-line {
+  stroke-dasharray: 260;
+  stroke-dashoffset: 260;
+}
+
+.lf-loader--playing .lf-guirnalda-line {
+  animation: lf-sofa-draw 1.25s cubic-bezier(0.55, 0, 0.1, 1) forwards;
+}
+
+/* Las bombillas de esa guirnalda. Arrancan en el 25 % de opacidad, que es lo
+   que las hace parecer apagadas, y se encienden desfasadas. */
+@keyframes lf-luz-intro {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.lf-guirnalda-luz {
+  opacity: 0.25;
+  animation: lf-luz-intro 2.6s ease-in-out infinite backwards;
+}
+
 .lf-sofa {
   stroke: #f2d9ae;
   filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.55));
@@ -417,6 +447,59 @@ h6 {
   animation: lf-fade-up 0.65s ease 2.75s forwards;
 }
 
+/* Navidad: el respiro de las bombillas de la guirnalda del header.
+   No es un intermitente. Cada bombilla trae su duración y su retraso desde el
+   componente, así que nunca caen todas en el mismo compás. */
+@keyframes lf-luz {
+  0%,
+  100% {
+    opacity: 0.42;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.lf-luz {
+  animation-name: lf-luz;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+/* Navidad: la nieve que baja sobre la portada.
+   Entra y sale fuera de cuadro. El punto del 50 % es lo que la hace parecer
+   nieve y no lluvia: desplaza el copo a un lado y al final lo devuelve, así
+   que baja meciéndose en vez de por un riel. Cada copo trae su desvío en
+   --lf-nieve-x para que no se mezan todos igual. */
+@keyframes lf-nieve {
+  0% {
+    transform: translate3d(0, -8vh, 0);
+    opacity: 0;
+  }
+  10% {
+    opacity: var(--lf-nieve-op, 0.45);
+  }
+  50% {
+    transform: translate3d(var(--lf-nieve-x, 18px), 50vh, 0);
+  }
+  88% {
+    opacity: var(--lf-nieve-op, 0.45);
+  }
+  100% {
+    transform: translate3d(calc(var(--lf-nieve-x, 18px) * -0.5), 108vh, 0);
+    opacity: 0;
+  }
+}
+
+.lf-nieve {
+  animation-name: lf-nieve;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .lf-loader--playing,
   .lf-loader-glow,
@@ -427,8 +510,26 @@ h6 {
   .lf-loader-logo,
   .lf-loader-line,
   .lf-loader-tag,
-  .lf-sofa-line {
+  .lf-sofa-line,
+  .lf-guirnalda-line {
     animation-duration: 0.5s;
+  }
+
+  /* Las bombillas de la intro quedan encendidas y quietas. */
+  .lf-guirnalda-luz {
+    animation: none;
+    opacity: 0.85;
+  }
+
+  /* La decoración de Navidad no se acelera: se apaga. Las bombillas quedan
+     encendidas y fijas, y la nieve desaparece del todo. */
+  .lf-luz {
+    animation: none;
+    opacity: 0.85;
+  }
+
+  .lf-nieve {
+    display: none;
   }
 }
 

@@ -14,9 +14,22 @@ import {
 } from "react";
 import { usePathname } from "next/navigation";
 import { UPLOADS } from "@/lib/cms";
+import { navidadVigente } from "@/lib/navidad";
 
 const LOGO = `${UPLOADS}/2026/11/lafab-blanco-600.webp`;
 const AUDIO_SRC = "/audiologo.mp3";
+// Mismo audiologo con una capa de cascabeles encima, para diciembre. Es una
+// grabación real de cascabeles (Pixabay, licencia de uso comercial sin
+// atribución), estirada un 26 % para que su sacudida de 120 por minuto calce
+// con los 95 del audiologo, y con la fase corrida para que el primer golpe
+// caiga en el primer acento de la música, y mezclada 35 dB por debajo. La
+// pieza de marca no se toca: el
+// 1 de enero vuelve sola a sonar el archivo de siempre.
+const AUDIO_SRC_NAVIDAD = "/audiologo-navidad.mp3";
+
+function fuenteAudio() {
+  return navidadVigente() ? AUDIO_SRC_NAVIDAD : AUDIO_SRC;
+}
 const HOME_PATHS = new Set(["/", "/inicio"]);
 // Era 4540. La capa es opaca y a pantalla completa, así que Google medía el
 // texto del propio loader como el LCP de la portada: 3,7 s en móvil, con el
@@ -50,7 +63,7 @@ function prepareAudio(audio: HTMLAudioElement) {
 
 function getAudio() {
   if (!audioEl) {
-    audioEl = new Audio(AUDIO_SRC);
+    audioEl = new Audio(fuenteAudio());
     prepareAudio(audioEl);
   }
   return audioEl;
@@ -104,6 +117,9 @@ export default function IntroLoader() {
   const [showLampIntro, setShowLampIntro] = useState(false);
   const [loaderDurationMs, setLoaderDurationMs] = useState(QUICK_INTRO_DURATION_MS);
   const [cycle, setCycle] = useState(0);
+  // Igual que el resto de la decoración: la vigencia se mira en el navegador,
+  // no al generar la página, porque las páginas se sirven cacheadas.
+  const [navidad, setNavidad] = useState(false);
 
   const loaderRef = useRef<HTMLDivElement | null>(null);
   const homeSoundPrimedRef = useRef(false);
@@ -181,6 +197,10 @@ export default function IntroLoader() {
     },
     [playHomeSound, startVisualLoader]
   );
+
+  useEffect(() => {
+    if (navidadVigente()) setNavidad(true);
+  }, []);
 
   useEffect(() => {
     // El audiologo pesa casi medio mega y solo suena en el home: no tiene
@@ -390,7 +410,14 @@ export default function IntroLoader() {
 
           {showLampIntro ? (
             <>
-              {/* Sofá que se dibuja en línea dorada */}
+              {/* Sofá que se dibuja en línea dorada, y en diciembre una
+                  guirnalda colgada encima, en el mismo trazo.
+
+                  Hubo tres intentos de poner un arbolito aquí y los tres se
+                  veían de ícono barato: un árbol dibujado a mano con paths no
+                  aguanta al lado de un sofá que sí está bien dibujado. La
+                  guirnalda son dos curvas y unos círculos, formas que sí
+                  salen limpias, y además repite las luces del header. */}
               <svg
                 className="lf-sofa mt-7 w-[220px] md:w-[260px]"
                 viewBox="0 0 240 120"
@@ -411,6 +438,41 @@ export default function IntroLoader() {
                 {/* patas */}
                 <path className="lf-sofa-line" style={{ animationDelay: "1.55s" }} d="M44 86 L40 100" />
                 <path className="lf-sofa-line" style={{ animationDelay: "1.55s" }} d="M196 86 L200 100" />
+
+                {navidad && (
+                  <>
+                    {/* El cable, colgando de lado a lado por encima del sofá */}
+                    <path
+                      className="lf-guirnalda-line"
+                      style={{ animationDelay: "0.5s" }}
+                      strokeWidth="1.6"
+                      d="M8 8 Q120 32 232 8"
+                    />
+                    {/* Los hilos. Cuelgan de puntos calculados sobre la curva
+                        del cable, no a ojo. La bombilla más baja queda en
+                        y=29,6 y el espaldar del sofá empieza en 40: diez
+                        unidades de aire. Antes el cable colgaba hasta 44 y las
+                        del centro casi tocaban el mueble. */}
+                    <g className="lf-guirnalda-line" style={{ animationDelay: "0.85s" }} strokeWidth="1.4">
+                      <path d="M30.4 12.3 L30.4 17.3" />
+                      <path d="M64 17 L64 22" />
+                      <path d="M97.6 19.5 L97.6 24.5" />
+                      <path d="M142.4 19.5 L142.4 24.5" />
+                      <path d="M176 17 L176 22" />
+                      <path d="M209.6 12.3 L209.6 17.3" />
+                    </g>
+                    {/* Las bombillas. Empiezan apagadas y se encienden
+                        desfasadas, igual que las del header. */}
+                    <g fill="#f2d9ae" stroke="none">
+                      <circle className="lf-guirnalda-luz" style={{ animationDelay: "1s" }} cx="30.4" cy="19.8" r="2.6" />
+                      <circle className="lf-guirnalda-luz" style={{ animationDelay: "1.6s" }} cx="64" cy="24.5" r="2.6" />
+                      <circle className="lf-guirnalda-luz" style={{ animationDelay: "2.2s" }} cx="97.6" cy="27" r="2.6" />
+                      <circle className="lf-guirnalda-luz" style={{ animationDelay: "1.3s" }} cx="142.4" cy="27" r="2.6" />
+                      <circle className="lf-guirnalda-luz" style={{ animationDelay: "1.9s" }} cx="176" cy="24.5" r="2.6" />
+                      <circle className="lf-guirnalda-luz" style={{ animationDelay: "2.5s" }} cx="209.6" cy="19.8" r="2.6" />
+                    </g>
+                  </>
+                )}
               </svg>
 
               <span className="lf-loader-line mt-6 h-px w-24 bg-gold" />
